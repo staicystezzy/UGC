@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>UGC Jobs · apply & pay</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Font (Inter) for clean look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- CSS Reset & Variables ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg-gradient-start: #f9faff;
+      --bg-gradient-end: #eef2fa;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-soft: #dbeafe;
+      --text-dark: #0f172a;
+      --text-mid: #334155;
+      --text-soft: #64748b;
+      --border-light: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --shadow-sm: 0 8px 20px -6px rgba(0, 20, 50, 0.08);
+      --shadow-md: 0 16px 32px -12px rgba(0, 20, 50, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* main container */
+    .app-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 16px -6px var(--primary);
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: var(--primary);
+    }
+    .badge-payment {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #fde68a;
+      backdrop-filter: blur(4px);
+    }
+    .badge-payment i {
+      font-size: 0.85rem;
+    }
+
+    /* heading */
+    .main-heading {
+      margin-bottom: 1.75rem;
+    }
+    .main-heading h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+    }
+    .main-heading p {
+      color: var(--text-soft);
+      font-size: 1rem;
+      max-width: 550px;
+      margin-top: 0.3rem;
+    }
+
+    /* grid */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* job card */
+    .job-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      backdrop-filter: blur(2px);
+    }
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .job-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .job-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .job-company {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .job-company i {
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+    .job-meta i {
+      color: var(--primary);
+      width: 1.1rem;
+      margin-right: 0.2rem;
+    }
+    .job-desc {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1.4rem;
+      flex-grow: 1;
+    }
+
+    /* payment indicator inside card */
+    .payment-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border-radius: 40px;
+      padding: 0.4rem 0.4rem 0.4rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+    }
+    .payment-tag .price-badge {
+      background: var(--primary);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .payment-tag .pay-label {
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .payment-tag .pay-label i {
+      color: var(--warning);
+      font-size: 0.8rem;
+    }
+
+    /* apply button */
+    .btn-apply {
+      background: var(--primary);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 6px 14px -6px var(--primary);
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-apply i {
+      font-size: 0.95rem;
+    }
+    .btn-apply:hover {
+      background: #1d4ed8;
+      box-shadow: 0 10px 20px -8px var(--primary);
+    }
+    .btn-apply:active {
+      transform: scale(0.98);
+    }
+    .btn-apply:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    .btn-apply.paid {
+      background: var(--success);
+      box-shadow: 0 6px 14px -6px var(--success);
+    }
+    .btn-apply.paid i {
+      color: white;
+    }
+
+    /* footer hint */
+    .application-footnote {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      padding: 0.5rem 0 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.03);
+    }
+    .application-footnote i {
+      color: var(--primary);
+      margin-right: 0.3rem;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s;
+      z-index: 1000;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-card {
+      background: white;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 32px;
+      padding: 2rem 1.8rem 1.8rem;
+      box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.4);
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background 0.15s;
+      font-size: 1rem;
+    }
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--text-dark);
+    }
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      background: #fef9e6;
+      color: #b45309;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.25rem;
+    }
+    .modal-card h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.3rem;
+    }
+    .modal-card .modal-sub {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .job-preview {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .job-preview i {
+      font-size: 1.5rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .job-preview div p:first-child {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .job-preview div p:last-child {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1.25rem 0 1.5rem;
+      padding: 0.25rem 0;
+    }
+    .price-row span:first-child {
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+    .price-row .price-amount {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+    .price-row .price-amount small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: normal;
+    }
+    .btn-pay {
+      background: var(--primary);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 1rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 10px 22px -8px var(--primary);
+      margin-bottom: 0.9rem;
+    }
+    .btn-pay:hover {
+      background: #1d4ed8;
+    }
+    .btn-pay:active {
+      transform: scale(0.98);
+    }
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .secure-note i {
+      color: var(--success);
+    }
+
+    /* toast message */
+    .toast-message {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: white;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .toast-message.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-message i {
+      color: #4ade80;
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      body {
+        padding: 0.8rem;
+      }
+      .page-header {
+        margin-bottom: 1.5rem;
+      }
+      .main-heading h1 {
+        font-size: 1.6rem;
+      }
+      .jobs-grid {
+        gap: 1.1rem;
+      }
+      .job-card {
+        padding: 1.4rem 1.2rem 1.2rem;
+        border-radius: 22px;
+      }
+      .modal-card {
+        padding: 1.8rem 1.3rem 1.5rem;
+        border-radius: 28px;
+      }
+      .modal-card h2 {
+        font-size: 1.4rem;
+      }
+      .btn-apply {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+      }
+      .badge-payment {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.8rem;
+      }
+      .logo-text {
+        font-size: 1.2rem;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* micro interaction */
+    .job-card .btn-apply i {
+      transition: transform 0.15s;
+    }
+    .job-card .btn-apply:hover i {
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- header -->
+    <header class="page-header">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+        <div class="logo-text">UGC<span>Hub</span></div>
+      </div>
+      <div class="badge-payment">
+        <i class="fas fa-lock"></i> pay per application
+      </div>
+    </header>
+
+    <!-- heading -->
+    <div class="main-heading">
+      <h1>Apply to UGC creator roles</h1>
+      <p>Each application requires a small verification fee. Pay once per job — apply with confidence.</p>
+    </div>
+
+    <!-- job grid -->
+    <div class="jobs-grid" id="jobsGrid">
+      <!-- cards injected via JS -->
+    </div>
+
+    <!-- footnote -->
+    <div class="application-footnote">
+      <i class="fas fa-shield-alt"></i> secure payment • instant application confirmation
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      <div class="modal-icon"><i class="fas fa-credit-card"></i></div>
+      <h2>Confirm payment</h2>
+      <p class="modal-sub">You're applying for this job. Pay the application fee to proceed.</p>
+
+      <!-- dynamic job preview inside modal -->
+      <div class="job-preview" id="modalJobPreview">
+        <i class="fas fa-briefcase" id="modalJobIcon"></i>
+        <div>
+          <p id="modalJobTitle">UX Writer</p>
+          <p id="modalJobCompany">PixelWave · remote</p>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <span>Application fee</span>
+        <span class="price-amount" id="modalJobPrice">$5.99</span>
+      </div>
+
+      <button class="btn-pay" id="payNowBtn">
+        <i class="fas fa-lock"></i> Pay & apply now
+      </button>
+      <div class="secure-note">
+        <i class="fas fa-check-circle"></i> 256-bit SSL secured payment
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-message" id="toast">
+    <i class="fas fa-check-circle"></i> <span id="toastText">Payment successful! Application sent.</span>
+  </div>
+
+  <script>
+    (function() {
+      // ----- JOB DATA -----
+      const jobs = [
+        {
+          id: 1,
+          title: "UGC Content Creator",
+          company: "StyleNest",
+          location: "Remote",
+          type: "Part-time",
+          description: "Create short-form video content for a fashion brand. Experience with TikTok & Reels required.",
+          icon: "fa-video",
+          price: 4.99,
+        },
+        {
+          id: 2,
+          title: "Product Review Specialist",
+          company: "GadgetFlow",
+          location: "Remote",
+          type: "Contract",
+          description: "Record authentic reviews for tech gadgets. Must have a smartphone and good lighting.",
+          icon: "fa-star",
+          price: 5.99,
+        },
+        {
+          id: 3,
+          title: "Lifestyle UGC Creator",
+          company: "PureBliss",
+          location: "Remote",
+          type: "Flexible",
+          description: "Share your daily wellness routine featuring our organic skincare line. Photography skills a plus.",
+          icon: "fa-leaf",
+          price: 6.49,
+        },
+        {
+          id: 4,
+          title: "Travel Content Creator",
+          company: "Wanderlust",
+          location: "Remote",
+          type: "Freelance",
+          description: "Create engaging travel reels and photos. Must have a passion for exploration.",
+          icon: "fa-globe",
+          price: 5.49,
+        },
+        {
+          id: 5,
+          title: "Fitness UGC Creator",
+          company: "FitFuel",
+          location: "Remote",
+          type: "Contract",
+          description: "Showcase workout routines with our apparel. Fitness background preferred.",
+          icon: "fa-dumbbell",
+          price: 4.49,
+        },
+        {
+          id: 6,
+          title: "Food & Beverage Creator",
+          company: "TastyBites",
+          location: "Remote",
+          type: "Part-time",
+          description: "Create recipe videos and food styling content for social media.",
+          icon: "fa-utensils",
+          price: 5.99,
+        }
+      ];
+
+      // ----- DOM ELEMENTS -----
+      const jobsGrid = document.getElementById('jobsGrid');
+      const modalOverlay = document.getElementById('paymentModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalJobTitle = document.getElementById('modalJobTitle');
+      const modalJobCompany = document.getElementById('modalJobCompany');
+      const modalJobPrice = document.getElementById('modalJobPrice');
+      const modalJobIcon = document.getElementById('modalJobIcon');
+      const payNowBtn = document.getElementById('payNowBtn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+
+      // State
+      let currentJobId = null;          // job id that is currently in payment modal
+      let paidJobs = new Set();         // store IDs of jobs already paid & applied
+
+      // ----- RENDER JOB CARDS -----
+      function renderJobs() {
+        if (!jobsGrid) return;
+        jobsGrid.innerHTML = '';
+
+        jobs.forEach(job => {
+          const isPaid = paidJobs.has(job.id);
+          const card = document.createElement('div');
+          card.className = 'job-card';
+          card.dataset.jobId = job.id;
+
+          // build card content
+          card.innerHTML = `
+            <div class="job-icon"><i class="fas ${job.icon}"></i></div>
+            <div class="job-title">${job.title}</div>
+            <div class="job-company"><i class="fas fa-building"></i> ${job.company} · ${job.location}</div>
+            <div class="job-meta">
+              <span><i class="fas fa-clock"></i> ${job.type}</span>
+              <span><i class="fas fa-tag"></i> $${job.price.toFixed(2)} fee</span>
+            </div>
+            <p class="job-desc">${job.description}</p>
+            <div class="payment-tag">
+              <span class="pay-label"><i class="fas fa-lock"></i> pay to apply</span>
+              <span class="price-badge">$${job.price.toFixed(2)}</span>
+            </div>
+            <button class="btn-apply ${isPaid ? 'paid' : ''}" data-job-id="${job.id}" ${isPaid ? 'disabled' : ''}>
+              ${isPaid ? '<i class="fas fa-check-circle"></i> Applied & paid' : '<i class="fas fa-paper-plane"></i> Apply now'}
+            </button>
+          `;
+
+          jobsGrid.appendChild(card);
+        });
+      }
+
+      // ----- OPEN MODAL (with job data) -----
+      function openPay
